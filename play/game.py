@@ -27,8 +27,9 @@ def ask(q, **p):
         except valkey.exceptions.ResponseError as e:
             if not go or "timed out" not in str(e): raise      # a very busy computer: ask one more time
     return r[1] if len(r) > 2 else []
+OUTFITS = ["pink jacket", "black jacket", "flower shirt", "work vest", "sport shirt"]      # you rob in the first one. The others are in your bag
 def build():
-    G.build(); ask("MATCH (y:You) DELETE y"); ask("UNWIND $s AS i CREATE (:You {id:i})", s=list(range(SLOTS)))
+    G.build(); ask("UNWIND $o AS i MERGE (:Trait {id:i})", o=OUTFITS); ask("MATCH (y:You) DELETE y"); ask("UNWIND $s AS i CREATE (:You {id:i})", s=list(range(SLOTS)))
     for _, c, _ in JOBS[1:]:                            # people near the other jobs saw your jacket too
         near_by = [n for n in near if 0 < dist(n, at[c]) < 130]; ask("UNWIND $c AS i MATCH (t:Trait {id:'pink jacket'}), (p:Person)-[:WATCHES]->(:Corner {id:i}) WITH i, t, min(p.id) AS w MATCH (p:Person {id:w}) MERGE (p)-[:SAW]->(t)", c=random.Random(at[c]).sample(near_by, int(len(near_by) * .5)))
     for k in range(SLOTS): ask(f"MATCH ()-[r:ROAD]->() SET r.r{k} = r.len, r.x{k} = false")
@@ -161,8 +162,8 @@ class Game:
         with self.lock:
             self.level = level; self.job, c, self.name = JOBS[(level - 1) % len(JOBS)]; self.hard = min(level, 9); self.store = at[c]; self.after = at[c[0] - 1, c[1]]; self.got = False; self.aim = None; self.pals, self.pal = getattr(self, "pal", 0), 0; self.fail = ""; self.hp = 1.; x, y = nodes[self.store]
             self.start_at = at[c[0] + 3, c[1]], at[c[0] + 2, c[1]]; self.shop = (x - 17, y); self.door = (x - 12.6, y - 7.1); self.desk = (self.door[0] + 1.6, self.door[1] - 5.6); self.spot = (x - 21, y - 4.2, math.pi)     # where you start, the street in front, the store door, the counter, the parked car
-            self.seeB = None; self.gen += 1; self.dir = (1., 0.); self.lat = 0.; self.lead = None; self.home = False; self.starT = self.goneT = self.nextB = 0.; self.eyeT = 0.; self.wrecks = self.blocks = 0; self.tire = 13 if level == 1 else min(TIRED, 16 + 5 * self.hard); self.room = self.robV = None; self.rangV = False; self.inpos = (0., 0.); self.loot = 0.; self.warned = False; self.t = 0.; self.unseen = 0.; self.there = False; self.quiet = 0.; self.easy = self.longest = 0.; self.amb = None; self.past = self.waves = 0; self.slips = 0; self.lastat = None; self.reach = None; self.rang = False; self.nextR = 0.; self.bent = -9.; self.step = 0; self.intro = intro; self.stars = 0; self.traits = ["pink jacket", "white car"]; self.closed = []; self.alert = self.lost = self.cause = self.stop = self.end = None; self.spotted = self.speed = 0; self.busy = 0.; self.nearest = 1e9; self.msg = self.ask_for(); self.robT = self.it = None; self.cash = self.took = 0.; self.heat = self.dents = 0; self.told = -9.; self.t0 = 0.; self.foot = False; self.hold = False; self.ms = {}; self.near = []; self.close = []; self.asked = False; self.drove = 0.; self.D = {}; self.Dto = None; self.note = 0
-            self.q("MATCH (:You)-[h:HAS]->() DELETE h"); self.q("MATCH (y:You {id:$i}), (t:Trait) WHERE t.id IN $t CREATE (y)-[:HAS]->(t)", i=self.slot, t=self.traits); self.q("MATCH ()-[r:ROAD]->() SET r.RISK = r.len, r.SHUT = false")
+            self.seeB = None; self.gen += 1; self.dir = (1., 0.); self.lat = 0.; self.lead = None; self.home = False; self.starT = self.goneT = self.nextB = 0.; self.eyeT = 0.; self.wrecks = self.blocks = 0; self.tire = 13 if level == 1 else min(TIRED, 16 + 5 * self.hard); self.room = self.robV = None; self.rangV = False; self.inpos = (0., 0.); self.loot = 0.; self.warned = False; self.t = 0.; self.unseen = 0.; self.there = False; self.quiet = 0.; self.easy = self.longest = 0.; self.amb = None; self.past = self.waves = 0; self.slips = 0; self.lastat = None; self.reach = None; self.rang = False; self.nextR = 0.; self.bent = -9.; self.step = 0; self.intro = intro; self.stars = 0; self.traits = ["pink jacket", "white car"]; self.outfit = OUTFITS[0]; self.bag = OUTFITS[1:]; self.know = 0.; self.closed = []; self.alert = self.lost = self.cause = self.stop = self.end = None; self.spotted = self.speed = 0; self.busy = 0.; self.nearest = 1e9; self.msg = self.ask_for(); self.robT = self.it = None; self.cash = self.took = 0.; self.heat = self.dents = 0; self.told = -9.; self.t0 = 0.; self.foot = False; self.hold = False; self.ms = {}; self.near = []; self.close = []; self.asked = False; self.drove = 0.; self.D = {}; self.Dto = None; self.note = 0
+            self.q("MATCH (:Person)-[w:SAW]->(t:Trait) WHERE t.id IN $o DELETE w", o=OUTFITS[1:]); self.q("MATCH (:You)-[h:HAS]->() DELETE h"); self.q("MATCH (y:You {id:$i}), (t:Trait) WHERE t.id IN $t CREATE (y)-[:HAS]->(t)", i=self.slot, t=self.traits); self.q("MATCH ()-[r:ROAD]->() SET r.RISK = r.len, r.SHUT = false")
             self.newsafe(self.store)
             self.short = self.find("len", self.store); self.look(); self.bad0 = sum(n in self.hot for n in self.short); self.why()
             self.weigh(); self.on = self.start_at; self.path = self.toshop(self.on); self.a = math.pi; self.pos = lane(*self.on, 14)       # in the lane, not in the middle of the crossing
@@ -316,13 +317,17 @@ class Game:
         if self.home: return sum(c.on for c in self.cops)           # you are at the safe place and only have to lose them: nobody new comes
         return max(1, min(2 + self.hard, 1 + self.rang + (self.t > self.t0 + 6) + self.greed() + bool(self.closed) + min(2, self.heat) + (self.hard - 1) // 2 - min(1, self.pal + self.pals)))
     def seen_by(self): return any(c.on and (math.dist((c.x, c.y), self.pos) < 12 or sees(c, self.pos, 70)) for c in self.cops)
-    def jacket(self):
+    def change(self):                                   # the next outfit from the bag. It works when no cop looks.
         with self.lock:
-            if "pink jacket" not in self.traits or not 4 <= self.step <= 6 or self.stop is not None: return
+            if self.outfit not in self.traits or not self.bag or not 4 <= self.step <= 6 or self.stop is not None: return
             if self.seen_by(): self.say("Cops can see you."); return
-            self.q("MATCH (:You)-[h:HAS]->(:Trait {id:'pink jacket'}) DELETE h"); self.traits.remove("pink jacket"); self.look(); self.lost = self.t; self.step = 5
+            self.q("MATCH (:You)-[h:HAS]->(t:Trait {id:$o}) DELETE h", o=self.outfit); self.traits.remove(self.outfit); self.outfit = self.bag.pop(0); self.know = 0.; self.look(); self.lost = self.t; self.step = 5
             for c in self.cops: c.on = 0; c.next = None
-            self.reroute(); self.say("New look. Cops do not know you now.")
+            self.reroute(); self.say(f"New {self.outfit}. Cops do not know you now.")
+    def learn(self):                                    # a cop looked at the new outfit for too long: now they all know it, and so do the people near you
+        self.know = 0.; self.traits.insert(0, self.outfit); self.q("MATCH (y:You {id:$i}), (t:Trait {id:$o}) CREATE (y)-[:HAS]->(t)", i=self.slot, o=self.outfit)
+        self.q("UNWIND $c AS i MATCH (t:Trait {id:$o}), (p:Person)-[:WATCHES]->(:Corner {id:i}) WITH i, t, min(p.id) AS w MATCH (p:Person {id:w}) MERGE (p)-[:SAW]->(t)", o=self.outfit, c=[n for n in near if math.dist(nodes[n], self.pos) < 100])
+        self.look(); self.say(f"Cops know your {self.outfit} now.")
     def say(self, m): self.msg = m; self.note = self.t
     def shut(self, a, b, gen):                          # Valkey told us: a bridge is blocked
         with self.lock:
@@ -370,7 +375,7 @@ class Game:
             w = way(p[i - 1], n); side = [m for m in near[n] if m not in p and abs(way(m, n)[0] * w[0] + way(m, n)[1] * w[1]) < .3 and way(m, n)[2] > 30 and [m, n] not in self.closed and [n, m] not in self.closed]
             free = [c for c in self.cops if not c.man and math.dist((c.x, c.y), self.pos) > 150]
             if not side or not free: continue
-            m = self.rnd.choice(side); c = max(free, key=lambda c: (c.on, math.dist((c.x, c.y), self.pos))); hot = "pink jacket" in self.traits or self.hard > 2 and bool(self.traits)
+            m = self.rnd.choice(side); c = max(free, key=lambda c: (c.on, math.dist((c.x, c.y), self.pos))); hot = self.outfit in self.traits or self.hard > 2 and bool(self.traits)
             c.__init__(m, n, 4, int(hot)); c.v = 0.; c.wait = max(0., go / v0 - way(m, n)[2] / 17 - 1.2); self.amb = [c, 1e9, self.t]; self.waves += 1; self.say("A cop is in front of you."); return True
         return False
     def call(self, n):
@@ -407,9 +412,11 @@ class Game:
                     for c in self.cops: c.step(dt / n, self)
             G2 = [(math.dist((c.x, c.y), self.pos), c) for c in self.cops]; ch = [c for _, c in G2 if c.on]
             if (play or self.step == 0 and self.heat) and not self.inside():
-                pink = "pink jacket" in self.traits
+                pink = self.outfit in self.traits
                 eye = any(c.on and (d < 18 or sees(c, self.pos, 95)) for d, c in G2); self.there = bool(ch) and (self.there or eye or any(math.dist((c.x, c.y), nodes[self.lastat]) < 24 for c in ch)); self.unseen = 0. if eye or not self.there else self.unseen + dt      # the clock starts when a cop is at the place
                 self.eyeT += dt * bool(eye and play)
+                self.know = 0. if pink or not play else self.know + dt if any(c.on and sees(c, self.pos, 32) for c in self.cops) else max(0., self.know - dt * .5)
+                if self.know > 3.5: self.learn()
                 if self.unseen > (HIDE if self.hard > 1 and not self.home else 5.): self.slips += 1; self.unseen = 0.; ch = []; [setattr(c, "on", 0) or setattr(c, "rest", T + 9) for _, c in G2 if c.on]
                 for d, c in G2:
                     if c.on: c.ran += dt * (3 if self.home else 1); c.on = int(c.ran < self.tire or c.man is not None or c.ran < self.tire + 14 and (d < 45 or sees(c, self.pos, 70))); c.rest = T + 9; c.wait = max(c.wait, 0 if c.on else 5.)     # a cop gets tired after a while and falls back. He gives up when he can not see you any more, so each chase has an end
@@ -454,7 +461,7 @@ class Game:
             C = [[round(c.x, 2), round(c.y, 2), round(c.h, 3), c.on] for c in self.cops]
             for a, b in self.closed:                    # two cars across the bridge
                 (x, y), (z, w) = nodes[a], nodes[b]; h = math.atan2(w - y, z - x); m = ((x + z) / 2, (y + w) / 2); C += [[m[0] - math.sin(h) * k, m[1] + math.cos(h) * k, h + math.pi / 2, 1] for k in (-2.6, 2.6)]
-            return dict(t=round(self.t, 3), step=self.step, gen=self.gen, cut=0, msg=self.msg, pos=[round(q, 2) for q in self.pos], a=round(self.a, 3), v=round(self.speed, 1), stars=self.stars, stop=self.stop is not None or 1 <= self.step <= 3, rob=[1, round(self.t - self.robV, 3)] if self.robV is not None else [1, round(self.t - self.robT, 3)] if self.robT is not None and not self.step else None, left=round(1 - self.took / GRAB, 2), men=[[*(round(q, 2) for q in c.man), i, int(c.out > 1.5), 2 if c.hide > 0 and c.out <= 0 else 0] for i, c in enumerate(self.cops) if c.man], cash=round(self.cash), level=self.level, seen=self.step >= 4 and self.seen_by(), it=self.it, job=self.job, name=self.name, store=self.store, safe=self.safe, spot=self.spot, got=self.got, fail=self.fail, shop=math.dist(self.pos, self.shop) < 15, turn=self.turn(), short=self.short if self.step < 4 else [], route=self.path, risky=self.risky, cops=C, closed=self.closed, traits=self.traits,
+            return dict(t=round(self.t, 3), step=self.step, gen=self.gen, cut=0, msg=self.msg, pos=[round(q, 2) for q in self.pos], a=round(self.a, 3), v=round(self.speed, 1), stars=self.stars, stop=self.stop is not None or 1 <= self.step <= 3, rob=[1, round(self.t - self.robV, 3)] if self.robV is not None else [1, round(self.t - self.robT, 3)] if self.robT is not None and not self.step else None, left=round(1 - self.took / GRAB, 2), men=[[*(round(q, 2) for q in c.man), i, int(c.out > 1.5), 2 if c.hide > 0 and c.out <= 0 else 0] for i, c in enumerate(self.cops) if c.man], cash=round(self.cash), level=self.level, seen=self.step >= 4 and self.seen_by(), it=self.it, job=self.job, name=self.name, store=self.store, safe=self.safe, spot=self.spot, got=self.got, fail=self.fail, shop=math.dist(self.pos, self.shop) < 15, turn=self.turn(), short=self.short if self.step < 4 else [], route=self.path, risky=self.risky, cops=C, closed=self.closed, traits=["pink jacket" if t == self.outfit else t for t in self.traits], outfit=self.outfit, known=self.outfit in self.traits, bag=len(self.bag), next=self.bag[0] if self.bag else None,
                         bad=self.bad0, cause=self.cause, ms=self.ms, alert=self.alert if self.closed else None, lost=self.lost, spotted=self.spotted, home=self.home, eye=round(self.eyeT, 1), blocks=self.blocks, wall=self.seeB, wrecks=self.wrecks, bad0=self.bad0, end=self.end, t0=getattr(self, "t0", 0), busy=round(self.busy, 2), grab=round(min(1, self.busy / self.holdout()), 2), hid=round(min(1, self.unseen / HIDE), 2) if self.unseen > .25 else None, look=nodes[self.lastat] if self.unseen > .25 and self.lastat is not None else None, slips=self.slips, reach=self.reach is not None, rang=self.rangV if self.room else self.rang, past=self.past)
 
 games, door = {}, threading.Lock()

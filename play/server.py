@@ -69,7 +69,7 @@ class Web(BaseHTTPRequestHandler):
             elif isinstance(do, str) and re.fullmatch(r"aim-?\d{1,4}", do): g.head(int(do[3:]))
             elif do == "friend": g.pal = 1
             elif do == "paint": g.take(False)
-            elif do == "jacket": g.jacket()
+            elif do == "outfit": g.change()
             elif do in ("person", "crash", "cop"): g.crime(do)
             elif isinstance(do, str) and re.fullmatch(r"ram\d\d?", do): g.rammed(int(do[3:])); g.crime("cop")
             elif do == "skip" and 1 <= g.step <= 3: g.go()
