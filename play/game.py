@@ -307,9 +307,9 @@ class Game:
             if "pink jacket" not in self.traits or not 4 <= self.step <= 6 or self.stop is not None: return
             if self.speed > 2.5 and not self.foot: self.say("Stop the car first."); return
             if self.seen_by(): self.say("Cops can see you."); return
-            self.stop = self.t; self.speed = 0; self.q("MATCH (:You)-[h:HAS]->(:Trait {id:'pink jacket'}) DELETE h"); self.traits.remove("pink jacket"); self.look(); self.lost = self.t; self.step = 5
+            self.q("MATCH (:You)-[h:HAS]->(:Trait {id:'pink jacket'}) DELETE h"); self.traits.remove("pink jacket"); self.look(); self.lost = self.t; self.step = 5
             for c in self.cops: c.on = 0; c.next = None
-            self.reroute()
+            self.reroute(); self.say("New look. Cops do not know you now.")
     def say(self, m): self.msg = m; self.note = self.t
     def shut(self, a, b, gen):                          # Valkey told us: a bridge is blocked
         with self.lock:
@@ -379,13 +379,7 @@ class Game:
             if self.robT is not None and self.step < 4:
                 if self.step == 0 and not self.inside():  # you run out with the money
                     self.job = "store"; self.stars = 2 + self.rang; self.starT = T; self.reach = None; self.reroute()      # a store in the red car job: this is the job now
-                    if self.intro: self.step = 1; self.t1 = T
-                    else: self.go()
-                if self.step and self.step < 4:         # what the map does, once. Any key skips it.
-                    self.it = 2.4 + T - self.t1
-                    for k, w in ((2, 4.6), (3, 7.8)):
-                        if self.step == k - 1 and self.it > w: self.step = k
-                    if self.it > 9.6: self.go()
+                    self.go()                           # the chase starts at once: no map scene
             if self.stop is not None and T > self.stop + 3.3: self.stop = None
             if self.step >= 8: return
             play = self.step >= 4 and self.stop is None
