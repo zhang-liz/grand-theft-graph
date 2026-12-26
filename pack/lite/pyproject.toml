@@ -1,0 +1,21 @@
+# The start without Docker. Do not build from this folder: pack/lite/build.sh puts the game next to start.py first.
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "grand-theft-graph"
+version = "0.2.0"
+description = "A 3D driving game in your browser. FalkorDB knows who can recognize you."
+requires-python = ">=3.12"
+# the database is left out on systems with no falkordblite wheel, so that start.py can say what to do there
+dependencies = [
+    "valkey>=6,<7",
+    "falkordblite==0.14.0; (sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64'))",
+]
+
+[project.scripts]
+grand-theft-graph = "grand_theft_graph.start:main"
+
+[tool.uv.build-backend]
+module-root = ""

@@ -10,7 +10,8 @@ from game import G
 import gzip, http.client, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent
 KINDS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".otf": "font/otf", ".ttf": "font/ttf", ".json": "application/json", ".gltf": "model/gltf+json"}
-PLACES = {"/three/": ROOT / "node_modules" / "three", "/assets/": ROOT / "assets", "/ui/": ROOT / "ui", "/img/": ROOT / "route" / "img"}
+FILES = pathlib.Path(os.environ.get("GTG_FILES", ROOT))         # the small copy of the files, made by pack/slim.mjs
+PLACES = {"/three/": FILES / "node_modules" / "three", "/assets/": FILES / "assets", "/ui/": ROOT / "ui", "/img/": ROOT / "route" / "img"}
 OK = set(KINDS) | {".hdr", ".glb", ".bin", ".fbx"}
 num = lambda q, lo, hi: float(q) if isinstance(q, (int, float)) and math.isfinite(q) and lo <= q <= hi else None
 
@@ -47,7 +48,7 @@ class Web(BaseHTTPRequestHandler):
         else: self.out(b"{}", code=404)
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)
-        if self.path.split("?")[0] != "/t" or not 0 < n < 400: self.close_connection = True; return self.out(b"{}", code=400)
+        if self.path.split("?")[0] != "/t" or not 0 < n < 1500: self.close_connection = True; return self.out(b"{}", code=400)
         raw = self.rfile.read(n)
         if self.other(): return self.out(other("POST", "/t", raw))
         try:
@@ -66,6 +67,8 @@ class Web(BaseHTTPRequestHandler):
             elif isinstance(do, str) and re.fullmatch(r"shake\d\d?", do): g.shake(int(do[5:]))
             elif do == "tug": g.busy = max(0., g.busy - .32)      # each push against his hands
             elif do == "lost": g.gone()
+            elif do in ("deal", "down", "beaten", "fixed", "loot_back"): getattr(g, do)()      # the story, story.py
+            elif do in ("hit0", "hit1", "hit9"): g.hit(int(do[3]))
             elif isinstance(do, str) and re.fullmatch(r"aim-?\d{1,4}", do): g.head(int(do[3:]))
             elif do == "friend": g.pal = 1
             elif do == "paint": g.take(False)
@@ -76,6 +79,7 @@ class Web(BaseHTTPRequestHandler):
             me = [num(d.get("x"), -500, 5000), num(d.get("y"), -500, 5000), num(d.get("a"), -1e4, 1e4), num(d.get("v"), -60, 60)]
             if d.get("gen") == g.gen:
                 r = d.get("in"); r = [num(q, *o) for q, o in zip(r, ((-500, 5000), (-500, 5000), (-1, 1), (-1, 1), (-12, 12), (-16, 0), (0, 3)))] if isinstance(r, list) and len(r) in (4, 7) else None; g.visit(r if r and None not in r else None)
+            L = d.get("cars"); L = [num(q, -500, 5000) for q in L] if isinstance(L, list) and len(L) <= 64 and len(L) % 4 == 0 else None; g.street(L if L is not None and None not in L else None, dt)
             g.tick(max(dt, .001), me if None not in me and d.get("gen") == g.gen else None); b = json.dumps(g.state(), separators=(",", ":")).encode()
         self.out(b)
 

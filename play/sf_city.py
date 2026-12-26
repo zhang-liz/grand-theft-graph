@@ -24,7 +24,7 @@ near = {}
 for a, b in edges: near.setdefault(a, set()).add(b); near.setdefault(b, set()).add(a)
 blocks = [[x, y] for x in range(GW - 1) for y in range(GH - 1) if all(c in at for c in ((x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)))]
 STORE, SAFE = at[24, 9], at[8, 10]                       # Grant and Union, North Beach. Webster and Green, Cow Hollow
-JOBS = [("store", (24, 9), "24H STORE"), ("car", (27, 14), "red car"), ("store", (23, 14), "LIQUOR"), ("car", (20, 2), "red car"), ("store", (26, 18), "BAY MART")]
+JOBS = [("store", (24, 9), "24H STORE"), ("car", (27, 14), "red car"), ("box", (18, 9), "box"), ("driver", (23, 14), "LIQUOR"), ("friend", (20, 2), "friend"), ("big", (26, 18), "BAY MART")]
 def dist(a, b): return math.dist(nodes[a], nodes[b])
 rnd = random.Random(4)
 length = {}

@@ -18,7 +18,7 @@ COPY route/img route/img
 COPY chase chase
 COPY play/miami play/miami
 COPY play/sf play/sf
-COPY play/game.py play/server.py play/sf_city.py play/index.html play/
+COPY play/game.py play/story.py play/server.py play/sf_city.py play/index.html play/
 COPY start.sh /start.sh
 ENV PYTHONPATH=/lib-py HOST=0.0.0.0 PORT=8840 GETAWAY_PORT=6379 PYTHONUNBUFFERED=1
 EXPOSE 8840
