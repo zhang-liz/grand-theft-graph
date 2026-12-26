@@ -52,7 +52,7 @@ class Run:
             ask("MATCH (:You)-[h:HAS]->() DELETE h"); ask("MATCH (y:You), (t:Trait) WHERE t.id IN $t CREATE (y)-[:HAS]->(t)", t=self.traits)
             ask("MATCH ()-[r:ROAD]->() SET r.risk = r.len, r.shut = false")
             self.path, self.i, self.d = [STORE], 0, 0.; self.short = self.find("len", STORE); self.pos, self.a = nodes[STORE], math.atan2(*reversed([q - p for p, q in zip(nodes[STORE], nodes[self.short[1]])]))
-            self.route = []; self.go = False; self.msg = "Get to the safe house."
+            self.route = []; self.go = False; self.msg = "Get to the safe place."
     def find(self, by, frm):
         r = ask(f"MATCH (a:Corner {{id:$a}}), (b:Corner {{id:$b}}) CALL algo.SPpaths({{sourceNode:a, targetNode:b, relTypes:['ROAD'], weightProp:'{by}', pathCount:1}}) YIELD path RETURN [n IN nodes(path) | n.id]", "route", a=frm, b=SAFE)
         return (json.loads(r[0][0]) if isinstance(r[0][0], str) else r[0][0]) if r else []
