@@ -1,0 +1,182 @@
+[
+ {
+  "name": "The Colony Hotel",
+  "lat": 25.77747,
+  "lon": -80.131593,
+  "osm": "https://www.openstreetmap.org/way/435587753",
+  "fact": "Henry Hohauser's 1935 three-storey hotel uses a big vertical sign for height.",
+  "source": "https://homepages.bluffton.edu/~SULLIVANM/florida/miami/colony/colony.html",
+  "trademark": "not verified"
+ },
+ {
+  "name": "The Clevelander",
+  "lat": 25.780738,
+  "lon": -80.130911,
+  "osm": "https://www.openstreetmap.org/way/688392280",
+  "fact": "Architect Albert Anis designed it (dated 1938 here, 1939 elsewhere).",
+  "source": "https://homepages.bluffton.edu/~SULLIVANM/florida/miami/clevelander/clelveander.html",
+  "trademark": "Registered marks exist (search snippet only): https://trademarks.justia.com/852/44/clevelander-south-beach-85244388.html"
+ },
+ {
+  "name": "Art Deco Welcome Center and Museum",
+  "lat": 25.780279,
+  "lon": -80.130344,
+  "osm": "https://www.openstreetmap.org/way/380875536",
+  "fact": "The building also houses the Art Deco Museum.",
+  "source": "https://www.miamiandbeaches.com/l/attractions/art-deco-welcome-center/3827",
+  "trademark": "not verified"
+ },
+ {
+  "name": "The Villa Casa Casuarina (Versace Mansion)",
+  "lat": 25.781988,
+  "lon": -80.130662,
+  "osm": "https://www.openstreetmap.org/way/380875533",
+  "fact": "Its pool is lined with 24-karat gold tiles from Italy.",
+  "source": "https://en.wikipedia.org/wiki/Casa_Casuarina",
+  "trademark": "Owner sued over the 'Gianni's' restaurant mark (S.D. Fla. 1:23-cv-22711): https://news.bloomberglaw.com/litigation/versace-mansion-turned-hotel-sues-over-giannis-trademark . Game use: not verified. Versace is a fashion brand; do not use the name."
+ },
+ {
+  "name": "The Carlyle",
+  "lat": 25.783722,
+  "lon": -80.130245,
+  "osm": "https://www.openstreetmap.org/way/380861944",
+  "fact": "Exterior stand-in for the nightclub in the film The Birdcage.",
+  "source": "https://en.wikipedia.org/wiki/The_Birdcage",
+  "trademark": "not verified"
+ },
+ {
+  "name": "Cardozo Hotel",
+  "lat": 25.78414,
+  "lon": -80.130241,
+  "osm": "https://www.openstreetmap.org/way/380861903",
+  "fact": "Emilio and Gloria Estefan bought it in 1992.",
+  "source": "https://www.cbsnews.com/miami/news/open-for-business-newly-renovated-cardozo-south-beach-hotel-to-hold-ribbon-cutting-ceremony/",
+  "trademark": "not verified"
+ },
+ {
+  "name": "News Cafe",
+  "lat": 25.778143,
+  "lon": -80.131382,
+  "osm": "https://www.openstreetmap.org/way/380861924",
+  "fact": "Opened in 1988.",
+  "source": "https://www.fsrmagazine.com/content/south-beachs-famed-news-cafe-reopens-original-location",
+  "trademark": "none found; it is a live business name"
+ },
+ {
+  "name": "Lummus Park",
+  "lat": 25.779614,
+  "lon": -80.129686,
+  "osm": "https://www.openstreetmap.org/way/76677464",
+  "fact": "The city bought the mile-long oceanfront strip from the Lummus company in 1915.",
+  "source": "https://www.miami-history.com/p/week-in-history-september-17-23",
+  "trademark": "none found"
+ },
+ {
+  "name": "Candy-coloured lifeguard tower",
+  "lat": 25.783829,
+  "lon": -80.127878,
+  "osm": "https://www.openstreetmap.org/way/567439901",
+  "fact": "William Lane designed 36 towers in six types, completed 2019.",
+  "source": "https://metropolismag.com/projects/miami-beach-gets-36-colorful-new-lifeguard-towers/",
+  "trademark": "No claim found; licence terms and copyright status not verified. Make our own colours and shapes."
+ },
+ {
+  "name": "Espanola Way",
+  "lat": 25.786918,
+  "lon": -80.132439,
+  "osm": "https://www.openstreetmap.org/way/1017291502",
+  "fact": "N.B.T. Roney conceived it in 1925 as a historic Spanish village.",
+  "source": "https://www.miamiandbeaches.com/things-to-do/history-and-heritage/inside-miamis-historic-spanish-village",
+  "trademark": "none found"
+ },
+ {
+  "name": "Lincoln Road Mall",
+  "lat": 25.790783,
+  "lon": -80.136,
+  "osm": "https://www.openstreetmap.org/way/45126145",
+  "fact": "Morris Lapidus pedestrian mall, grand opening 28 November 1960.",
+  "source": "https://en.wikipedia.org/wiki/Lincoln_Road",
+  "trademark": "none found"
+ },
+ {
+  "name": "1111 Lincoln Road garage",
+  "lat": 25.790897,
+  "lon": -80.140767,
+  "osm": "https://www.openstreetmap.org/way/297682282",
+  "fact": "Floor heights range from 8 to 34 feet.",
+  "source": "https://en.wikipedia.org/wiki/1111_Lincoln_Road",
+  "trademark": "Reported threat against an artist selling photos (snippet only): https://www.miaminewtimes.com/news/1111-parking-garage-threatens-to-sue-artist-for-selling-photos-of-it-6389976/"
+ },
+ {
+  "name": "New World Center",
+  "lat": 25.791678,
+  "lon": -80.133445,
+  "osm": "https://www.openstreetmap.org/way/277037894",
+  "fact": "7,000 square foot outdoor projection wall for free wallcasts.",
+  "source": "https://en.wikipedia.org/wiki/New_World_Center",
+  "trademark": "none found"
+ },
+ {
+  "name": "The Wolfsonian-FIU",
+  "lat": 25.780917,
+  "lon": -80.132463,
+  "osm": "https://www.openstreetmap.org/way/449002308",
+  "fact": "The building began as a storage warehouse.",
+  "source": "https://en.wikipedia.org/wiki/Wolfsonian%E2%80%93FIU",
+  "trademark": "not verified"
+ },
+ {
+  "name": "Old City Hall",
+  "lat": 25.782624,
+  "lon": -80.132643,
+  "osm": "https://www.openstreetmap.org/way/436108380",
+  "fact": "Credited to architect Martin L. Hampton.",
+  "source": "https://en.wikipedia.org/wiki/Martin_L._Hampton",
+  "trademark": "none found"
+ },
+ {
+  "name": "Flamingo Park",
+  "lat": 25.78456,
+  "lon": -80.138367,
+  "osm": "https://www.openstreetmap.org/way/76684242",
+  "fact": "New York Giants held spring training at its field in 1934 and 1935.",
+  "source": "https://en.wikipedia.org/wiki/Flamingo_Field",
+  "trademark": "none found"
+ },
+ {
+  "name": "Holocaust Memorial",
+  "lat": 25.795517,
+  "lon": -80.136084,
+  "osm": "https://www.openstreetmap.org/way/92334592",
+  "fact": "Centrepiece is a bronze outstretched hand.",
+  "source": "https://www.miamiandbeaches.com/thing-to-do/arts-culture/holocaust-memorial-miami-beach/16352",
+  "trademark": "No claim found, but the sculpture is likely under copyright (inference). Do not model it; not a place for chases or crashes (suggestion)."
+ },
+ {
+  "name": "Miami Beach Botanical Garden",
+  "lat": 25.795492,
+  "lon": -80.135814,
+  "osm": "https://www.openstreetmap.org/way/76690420",
+  "fact": "Began in 1962 as the city's Garden Center.",
+  "source": "https://en.wikipedia.org/wiki/Miami_Beach_Botanical_Garden",
+  "trademark": "none found"
+ },
+ {
+  "name": "Colony Theatre",
+  "lat": 25.790266,
+  "lon": -80.139805,
+  "osm": "https://www.openstreetmap.org/way/589360337",
+  "fact": "Opened in 1935 as a Paramount movie house.",
+  "source": "https://en.wikipedia.org/wiki/Colony_Theatre",
+  "trademark": "not verified"
+ },
+ {
+  "name": "South Pointe Park Pier",
+  "lat": 25.763851,
+  "lon": -80.130231,
+  "osm": "https://www.openstreetmap.org/way/117915799",
+  "fact": "The rebuilt pier is 450 feet long (note: just south of the box).",
+  "source": "https://www.nbcmiami.com/news/local/New-48-Million-South-Pointe-Park-Pier-Opens-in-Miami-Beach-271271411.html",
+  "trademark": "none found"
+ }
+]
